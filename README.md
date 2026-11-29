@@ -33,13 +33,42 @@ These commands build for multiple platforms and push directly to Docker Hub:
 - 🐋 **Cadmus.Ndp.Api**:
 
 ```sh
-docker buildx build --platform linux/amd64,linux/arm64 -t vedph2020/cadmus-ndp-api:18.1.0 -t vedph2020/cadmus-ndp-api:latest --push .
+docker buildx build --platform linux/amd64,linux/arm64 -t vedph2020/cadmus-ndp-api:18.2.0 -t vedph2020/cadmus-ndp-api:latest --push .
 ```
 
 > When there is no available ARM image, add `platform: linux/amd64` as a sibling of the `image` line in docker compose script to force Docker to pull and run the x64 image under emulation, e.g.:
 
 - add `platform: linux/arm64` to MongoDB and PostgreSQL. Note that some images (especially for PostgreSQL) are not available for ARM, so you may need to add `platform: linux/amd64` to them too or downgrade to a version which supports ARM (e.g. `image: postgres:16`).
 - add `platform: linux/amd64` to API and app.
+
+## Data Services
+
+The API integrates these lookup data services, each with a single `Add...Services(config)` call (see `Program.cs`):
+
+| service   | endpoints         | configuration                                       | data source                                                                                         |
+| --------- | ----------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| MOL       | `api/mol`         | `Mol` section, `ConnectionStrings:Mol`              | embedded                                                                                            |
+| MUFI      | `api/mufi`        | `Mufi` section (default `wwwroot/mufi.db`)          | embedded                                                                                            |
+| TaxoStore | `api/taxostore`   | `TaxoStore` section, `ConnectionStrings:TaxoStore`  | `wwwroot/taxo/*.csv`, only when the database is created (its data are edited, and never reseeded)   |
+| Iconclass | `api/iconclass`   | `Iconclass` section, `ConnectionStrings:Iconclass`  | data files in `Iconclass:DataDirectory` (default `/data/iconclass`; a clone of [iconclass/data](https://github.com/iconclass/data)) |
+| Pleiades  | `api/lookup`, `api/qsearch`, `api/places` | `Pleiades` section, `ConnectionStrings:Pleiades` | binary dumps (`pleitool export`) in `Pleiades:DataDirectory` (default `/var/pleiades`). Requires **PostGIS** |
+
+At startup, each service checks its database in the background, independently of the others, and seeds it when missing or incomplete. The API starts serving at once, and the endpoints of a service return `503` until its data are ready. All the services have `StopOnInitializationFailure` set to `false`, so that a failing service does not stop the API. The failure is logged, and the service is reported as `Failed` or `Unavailable`.
+
+To check them:
+
+- `GET api/data-services/status`: the status of all the data services (`Initializing`, `Seeding`, `Ready`, `Unavailable` with the reason, or `Failed`);
+- `GET api/<service>/status` (`api/mol/status`, `api/mufi/status`, `api/taxostore/status`, `api/iconclass/status`, `api/pleiades/status`);
+- `GET health/data`: the health of the data services; `GET health`: all the health checks. A service which is initializing or seeding is degraded (HTTP 200); one which is unavailable or failed is unhealthy (503);
+- the log: each step is logged with the service name as a prefix (e.g. `Iconclass: seeding started`).
+
+In Docker (see `docker-compose.yml`):
+
+- the PostgreSQL service uses the `postgis/postgis` image, because Pleiades requires PostGIS. ⚠️ This image may not be available for ARM: in that case, add `platform: linux/amd64` to it, or use an ARM build of PostGIS;
+- mount the Iconclass data files at `/data/iconclass` and the Pleiades dumps at `/var/pleiades` (the compose file mounts `./iconclass-data` and `./pleiades-dump`). When they are missing, the corresponding service is `Unavailable`, and the other services work normally;
+- there is no need for initialization delays, because each service retries while the database is starting.
+
+The data can also be seeded with the CLI tools of each service: `mol import`, `mufi import`, `taxo-tool import-store`, `icocl import`, `pleitool import-dump`.
 
 ## Facets
 

@@ -4,23 +4,23 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- Unified version for all packages -->
-    <PackageVersion Include="Cadmus.Ndp.Parts" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.Ndp.Parts.Test" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.NdpBooks.Parts" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.NdpBooks.Parts.Test" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.NdpDrawings.Parts" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.NdpDrawings.Parts.Test" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.NdpFrac.Parts" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.NdpFrac.Parts.Test" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.Seed.Ndp.Parts" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.Seed.Ndp.Parts.Test" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.Seed.NdpBooks.Parts" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.Seed.NdpBooks.Parts.Test" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.Seed.NdpDrawings.Parts" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.Seed.NdpDrawings.Parts.Test" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.Seed.NdpFrac.Parts" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.Seed.NdpFrac.Parts.Test" Version="18.1.0" />
-    <PackageVersion Include="Cadmus.Ndp.Api" Version="18.1.0" />
+    <PackageVersion Include="Cadmus.Ndp.Parts" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.Ndp.Parts.Test" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.NdpBooks.Parts" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.NdpBooks.Parts.Test" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.NdpDrawings.Parts" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.NdpDrawings.Parts.Test" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.NdpFrac.Parts" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.NdpFrac.Parts.Test" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.Seed.Ndp.Parts" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.Seed.Ndp.Parts.Test" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.Seed.NdpBooks.Parts" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.Seed.NdpBooks.Parts.Test" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.Seed.NdpDrawings.Parts" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.Seed.NdpDrawings.Parts.Test" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.Seed.NdpFrac.Parts" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.Seed.NdpFrac.Parts.Test" Version="18.2.0" />
+    <PackageVersion Include="Cadmus.Ndp.Api" Version="18.2.0" />
     <!-- External dependencies for all packages -->
     <PackageVersion Include="Bogus" Version="35.6.5" />
     <PackageVersion Include="Cadmus.Api.Config" Version="18.1.0" />
@@ -61,6 +61,8 @@
     <PackageVersion Include="Fusi.Tools.Configuration" Version="8.0.3" />
     <PackageVersion Include="Fusi.Xml" Version="7.0.1" />
     <PackageVersion Include="Fusi.Xml.Extras" Version="7.0.1" />
+    <PackageVersion Include="Fusi.Api.DataServices.Mvc" Version="0.2.0" />
+    <PackageVersion Include="Iconclass.Api.Controllers" Version="0.1.0" />
     <PackageVersion Include="JmesPath.Net" Version="1.1.0" />
     <PackageVersion Include="Markdig" Version="1.3.2" />
     <PackageVersion Include="McMaster.NETCore.Plugins" Version="2.0.0" />
@@ -88,22 +90,23 @@
     <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.9" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />
-    <PackageVersion Include="Mol.Api.Controllers" Version="1.0.0" />
-    <PackageVersion Include="Mol.Import" Version="1.0.0" />
-    <PackageVersion Include="Mol.PgSql" Version="1.0.0" />
+    <PackageVersion Include="Mol.Api.Controllers" Version="2.0.1" />
+    <PackageVersion Include="Mol.Import" Version="2.0.1" />
+    <PackageVersion Include="Mol.PgSql" Version="2.0.1" />
     <PackageVersion Include="MongoDB.Bson" Version="3.9.0" />
     <PackageVersion Include="MongoDB.Driver" Version="3.9.0" />
-    <PackageVersion Include="Mufi.Api.Controllers" Version="3.0.0" />
+    <PackageVersion Include="Mufi.Api.Controllers" Version="4.0.0" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="Npgsql" Version="10.0.3" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.2" />
     <PackageVersion Include="NPOI" Version="2.8.0" />
+    <PackageVersion Include="Pleiades.Api.Controllers" Version="4.2.0" />
     <PackageVersion Include="Polly" Version="8.9.1" />
     <PackageVersion Include="Proteus.Core" Version="13.0.3" />
     <PackageVersion Include="Proteus.Entries" Version="13.0.3" />
     <PackageVersion Include="Proteus.Text.Xml" Version="13.0.3" />
-    <PackageVersion Include="Scalar.AspNetCore" Version="3.2.0" />
-    <PackageVersion Include="Serilog" Version="4.4.0" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="3.3.0" />
+    <PackageVersion Include="Serilog" Version="4.4.1" />
     <PackageVersion Include="Serilog.AspNetCore" Version="11.0.0" />
     <PackageVersion Include="Serilog.Exceptions" Version="8.4.0" />
     <PackageVersion Include="Serilog.Extensions.Hosting" Version="11.0.0" />
@@ -115,9 +118,9 @@
     <PackageVersion Include="Spectre.Console.Cli" Version="0.55.0" />
     <PackageVersion Include="SqlKata.Execution" Version="4.0.1" />
     <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.19.1" />
-    <PackageVersion Include="TaxoStore.Api.Controllers" Version="3.0.0" />
-    <PackageVersion Include="TaxoStore.Core" Version="3.0.0" />
-    <PackageVersion Include="TaxoStore.PgSql" Version="3.0.0" />
+    <PackageVersion Include="TaxoStore.Api.Controllers" Version="3.1.0" />
+    <PackageVersion Include="TaxoStore.Core" Version="3.1.0" />
+    <PackageVersion Include="TaxoStore.PgSql" Version="3.1.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
   </ItemGroup>
 </Project>

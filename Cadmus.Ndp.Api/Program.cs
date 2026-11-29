@@ -7,22 +7,22 @@ using Cadmus.Core;
 using Cadmus.Core.Config;
 using Cadmus.Ndp.Api.Services;
 using Cadmus.Seed;
+using Fusi.Api.DataServices.Mvc;
+using Iconclass.Api.Controllers;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Mol.Api.Controllers;
-using Mufi.Core;
-using Mufi.LiteDB;
+using Mufi.Api.Controllers;
+using Pleiades.Api.Controllers;
 using Scalar.AspNetCore;
 using Serilog;
 using Serilog.Events;
 using System;
 using System.Diagnostics;
-using System.IO;
 using System.Threading.Tasks;
-using TaxoStore.Api.Controllers;
 using TaxoStore.Api.Controllers.Services;
 
 namespace Cadmus.Ndp.Api;
@@ -66,44 +66,32 @@ public static class Program
         // previewer
         services.AddSingleton(p => ServiceConfigurator.GetPreviewer(p, config));
 
-        // MOL (embedded default data)
-        services.AddMolServices(options =>
-        {
-            options.Provider = MolDatabaseProvider.PostgreSQL;
-            options.ConnectionString = config.GetConnectionString("Mol");
-            Console.WriteLine("MOL connection string: " +
-                options.ConnectionString);
-        });
+        // data services (see Fusi.Api.DataServices): each reads its options
+        // from the homonymous configuration section and connection string,
+        // and registers its repository, controllers, status, health check,
+        // and background initialization, which seeds its data when missing
+        // without blocking the startup. Each initializes independently:
+        // until its data are ready, its endpoints return 503. These calls
+        // must precede AddControllersAsServices (see Main), so that their
+        // controllers are registered as services.
 
-        // MUFI (from wwwroot/mufi.db)
-        services.AddSingleton<IMufiRepository>(_ =>
-        {
-            string path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-            return new LiteDBMufiRepository(
-                new MufiRepositoryOptions
-                {
-                    Source = Path.Combine(path, "mufi.db")
-                });
-        });
+        // MOL (section Mol, ConnectionStrings:Mol; embedded data)
+        services.AddMolServices(config);
 
-        // TaxoStore (from wwwroot/taxo/trees.csv and nodes.csv)
-        services.AddTaxoStoreServices(options =>
-        {
-            string? connectionString = config.GetConnectionString("TaxoStore");
-            if (string.IsNullOrEmpty(connectionString))
-            {
-                throw new InvalidOperationException(
-                    "Connection string 'TaxoStore' not found.");
-            }
+        // MUFI (section Mufi; default wwwroot/mufi.db, embedded data)
+        services.AddMufiServices(config);
 
-            options.ConnectionString = connectionString;
+        // TaxoStore (section TaxoStore, ConnectionStrings:TaxoStore; seeded
+        // from wwwroot/taxo/*.csv only when the database is created)
+        services.AddTaxoStoreServices(config);
 
-            options.EnableAutoInitialization =
-                config.GetValue("TaxoStore:EnableAutoInitialization", true);
+        // Iconclass (section Iconclass, ConnectionStrings:Iconclass; seeded
+        // from the data files in Iconclass:DataDirectory)
+        services.AddIconclassServices(config);
 
-            options.InitializationDelaySeconds =
-                config.GetValue("TaxoStore:InitializationDelaySeconds", 0);
-        });
+        // Pleiades (section Pleiades, ConnectionStrings:Pleiades; requires
+        // PostGIS; seeded from the binary dumps in Pleiades:DataDirectory)
+        services.AddPleiadesServices(config);
     }
 
     /// <summary>
@@ -141,14 +129,11 @@ public static class Program
 
             builder.Services.AddOpenApi();
 
-            // controllers from libraries
+            // controllers from libraries: Cadmus.Api.Controllers; the data
+            // services (MOL, MUFI, TaxoStore, Iconclass, Pleiades) add their
+            // own controllers in ConfigureAppServices, before this call
             builder.Services.AddControllers()
-                // Cadmus.Api.Controllers
                 .AddApplicationPart(typeof(ItemController).Assembly)
-                // Mol.Api.Controllers
-                .AddApplicationPart(typeof(MolController).Assembly)
-                // Taxo
-                .AddApplicationPart(typeof(TaxoTreeController).Assembly)
                 .AddControllersAsServices();
 
             WebApplication app = builder.Build();
@@ -232,6 +217,11 @@ public static class Program
 
             // map controllers and Scalar API
             app.MapControllers();
+            // health checks: all (/health), and data services only (/health/data)
+            app.MapHealthChecks("/health");
+            app.MapDataServicesHealthChecks();
+            // status of all the data services (api/data-services/status)
+            app.MapDataServicesStatus();
             app.MapOpenApi();
             app.MapScalarApiReference(options =>
             {

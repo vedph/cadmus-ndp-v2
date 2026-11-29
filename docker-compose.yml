@@ -12,9 +12,9 @@ services:
     networks:
       - cadmus-ndp-network
 
-  # PostgreSQL
+  # PostgreSQL, with PostGIS (required by Pleiades)
   cadmus-ndp-pgsql:
-    image: postgres
+    image: postgis/postgis
     container_name: cadmus-ndp-pgsql
     environment:
       - POSTGRES_USER=postgres
@@ -43,7 +43,7 @@ services:
 
   # Cadmus ndp API
   cadmus-ndp-api:
-    image: vedph2020/cadmus-ndp-api:16.0.8
+    image: vedph2020/cadmus-ndp-api:18.2.0
     container_name: cadmus-ndp-api
     ports:
       - 5172:8080
@@ -56,12 +56,22 @@ services:
       - CONNECTIONSTRINGS__AUTH=Server=cadmus-ndp-pgsql;port=5432;Database={0};User Id=postgres;Password=postgres;Include Error Detail=True
       - CONNECTIONSTRINGS__INDEX=Server=cadmus-ndp-pgsql;port=5432;Database={0};User Id=postgres;Password=postgres;Include Error Detail=True
       - CONNECTIONSTRINGS__MOL=Server=cadmus-ndp-pgsql;port=5432;Database=mol;User Id=postgres;Password=postgres;Include Error Detail=True
+      - CONNECTIONSTRINGS__TAXOSTORE=Server=cadmus-ndp-pgsql;port=5432;Database=taxo-ndp;User Id=postgres;Password=postgres;Include Error Detail=True
+      - CONNECTIONSTRINGS__ICONCLASS=Server=cadmus-ndp-pgsql;port=5432;Database=iconclass;User Id=postgres;Password=postgres;Include Error Detail=True
+      - CONNECTIONSTRINGS__PLEIADES=Server=cadmus-ndp-pgsql;port=5432;Database=pleiades;User Id=postgres;Password=postgres;Include Error Detail=True
       - SERILOG__CONNECTIONSTRING=mongodb://cadmus-ndp-mongo:27017/{0}-log
       - STOCKUSERS__0__PASSWORD=P4ss-W0rd!
       - SEED__DELAY=20
       - MESSAGING__APIROOTURL=http://cadmusapi.azurewebsites.net
       - MESSAGING__APPROOTURL=http://cadmusapi.com/
       - MESSAGING__SUPPORTEMAIL=support@cadmus.com
+    volumes:
+      # Iconclass data files (git clone https://github.com/iconclass/data):
+      # imported when the iconclass database is missing (Iconclass:DataDirectory)
+      - ./iconclass-data:/data/iconclass:ro
+      # Pleiades binary table dumps (pleitool export): imported when the
+      # pleiades database has no places (Pleiades:DataDirectory)
+      - ./pleiades-dump:/var/pleiades:ro
     networks:
       - cadmus-ndp-network
 
