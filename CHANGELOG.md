@@ -1,5 +1,9 @@
 # History
 
+## 18.2.1
+
+- 2026-12-02: updated packages.
+
 ## 18.2.0
 
 - 2026-11-29: data services aligned to the shared architecture (`Fusi.Api.DataServices`):
