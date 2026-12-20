@@ -105,7 +105,7 @@
     <PackageVersion Include="Proteus.Core" Version="13.0.3" />
     <PackageVersion Include="Proteus.Entries" Version="13.0.3" />
     <PackageVersion Include="Proteus.Text.Xml" Version="13.0.3" />
-    <PackageVersion Include="Scalar.AspNetCore" Version="3.5.1" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="3.6.0" />
     <PackageVersion Include="Serilog" Version="4.4.2" />
     <PackageVersion Include="Serilog.AspNetCore" Version="11.0.1" />
     <PackageVersion Include="Serilog.Exceptions" Version="8.4.0" />
@@ -118,9 +118,9 @@
     <PackageVersion Include="Spectre.Console.Cli" Version="0.55.0" />
     <PackageVersion Include="SqlKata.Execution" Version="4.0.1" />
     <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="8.19.1" />
-    <PackageVersion Include="TaxoStore.Api.Controllers" Version="3.1.0" />
-    <PackageVersion Include="TaxoStore.Core" Version="3.1.0" />
-    <PackageVersion Include="TaxoStore.PgSql" Version="3.1.0" />
+    <PackageVersion Include="TaxoStore.Api.Controllers" Version="3.1.1" />
+    <PackageVersion Include="TaxoStore.Core" Version="3.1.1" />
+    <PackageVersion Include="TaxoStore.PgSql" Version="3.1.1" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 </Project>
