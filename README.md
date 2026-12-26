@@ -79,25 +79,25 @@ The list of facets is given here with their conventional groupings used in the e
 - **manuscript**
   - _identity_
     - [metadata](https://github.com/vedph/cadmus-general/blob/master/docs/metadata.md): generic metadata.
-    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks.md) (COD): shelfmark code(s).
+    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks-part.md) (COD): shelfmark code(s).
     - [links](https://github.com/vedph/cadmus-general/blob/master/docs/pin-links.md): generic links.
   - _history_
     - [chronotopes](https://github.com/vedph/cadmus-general/blob/master/docs/chronotopes.md): date and/or place pair(s).
     - [historical events](https://github.com/vedph/cadmus-general/blob/master/docs/historical-events.md):`ms` 🚩 historical events for granular history. This requires a specific ontology.
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md):`hist` (history) 🚩 free text about the manuscript's history.
   - _material_
-    - [bindings](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-bindings.md) (COD): binding(s).
-    - [sheet labels](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-sheet-labels.md) (COD): sheet labels.
-    - [material description](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-material-dsc.md) (COD): material description.
-    - [watermarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-watermarks.md) (COD): watermark(s).
+    - [bindings](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-bindings-part.md) (COD): binding(s).
+    - [sheet labels](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-sheet-labels-part.md) (COD): sheet labels.
+    - [material description](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-material-dsc-part.md) (COD): material description.
+    - [watermarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-watermarks-part.md) (COD): watermark(s).
     - [preservation states](https://github.com/vedph/cadmus-general/blob/master/docs/physical-states.md): material preservation state(s)..
   - _content_
-    - [contents](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-contents.md) (COD): textual contents.
-    - [layouts](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-layouts.md) (COD): layout(s).
-    - [decorations](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-decorations.md) (COD): decorations. 🔗 `person`. Each decoration element typically links to artist, topic, subject and descriptors, all from a taxonomies store.
-    - [iconography instructions](https://github.com/vedph/cadmus-iconography/blob/master/docs/ico-instructions.md) (ICO): instructions to the artist.
-    - [hands](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-hands.md) (COD): hands. 🔗 `person`
-    - [edits](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-edits.md) (COD): edits after the manuscript composition. 🔗 `person`
+    - [contents](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-contents-part.md) (COD): textual contents.
+    - [layouts](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-layouts-part.md) (COD): layout(s).
+    - [decorations](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-decorations-part.md) (COD): decorations. 🔗 `person`. Each decoration element typically links to artist, topic, subject and descriptors, all from a taxonomies store.
+    - [iconography instructions](https://github.com/vedph/cadmus-iconography/blob/master/docs/ico-instructions-part.md) (ICO): instructions to the artist.
+    - [hands](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-hands-part.md) (COD): hands. 🔗 `person`
+    - [edits](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-edits-part.md) (COD): edits after the manuscript composition. 🔗 `person`
     - [text passages](https://github.com/vedph/cadmus-ndp/blob/master/docs/text-passages.md) (NDP): relevant text passages.
   - _editorial_
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md): editorial note.
@@ -107,7 +107,7 @@ The list of facets is given here with their conventional groupings used in the e
 - **fragment**
   - _identity_
     - [metadata](https://github.com/vedph/cadmus-general/blob/master/docs/metadata.md): generic metadata.
-    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks.md) (COD): shelfmark code(s) for the fragment.
+    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks-part.md) (COD): shelfmark code(s) for the fragment.
     - [links](https://github.com/vedph/cadmus-general/blob/master/docs/pin-links.md): generic links. 🔗 `manuscript` (+group): the manuscript this fragment belonged to (when available).
   - _history_
     - [chronotopes](https://github.com/vedph/cadmus-general/blob/master/docs/chronotopes.md): date and/or place pair(s).
@@ -123,12 +123,12 @@ The list of facets is given here with their conventional groupings used in the e
     - [measurements](https://github.com/vedph/cadmus-general/blob/master/docs/physical-measurements.md):`fr` 🚩 various measurements.
     - [preservation states](https://github.com/vedph/cadmus-general/blob/master/docs/physical-states.md): material preservation state(s).
   - _content_
-    - [contents](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-contents.md) (COD): textual contents.
+    - [contents](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-contents-part.md) (COD): textual contents.
     - [layout](https://github.com/vedph/cadmus-ndp-frac#codfrlayoutpart) (FRA): layout.
-    - [decorations](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-decorations.md) (COD): decorations. 🔗 `person`. Each decoration element typically links to artist, topic, subject and descriptors, all from a taxonomies store.
-    - [iconography instructions](https://github.com/vedph/cadmus-iconography/blob/master/docs/ico-instructions.md) (ICO): instructions to the artist.
-    - [hands](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-hands.md) (COD): hands. 🔗 `person`
-    - [edits](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-edits.md) (COD): edits after the manuscript composition. 🔗 `person`
+    - [decorations](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-decorations-part.md) (COD): decorations. 🔗 `person`. Each decoration element typically links to artist, topic, subject and descriptors, all from a taxonomies store.
+    - [iconography instructions](https://github.com/vedph/cadmus-iconography/blob/master/docs/ico-instructions-part.md) (ICO): instructions to the artist.
+    - [hands](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-hands-part.md) (COD): hands. 🔗 `person`
+    - [edits](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-edits-part.md) (COD): edits after the manuscript composition. 🔗 `person`
     - [text passages](https://github.com/vedph/cadmus-ndp/blob/master/docs/text-passages.md) (NDP): relevant text passages.
   - _editorial_
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md): editorial note.
@@ -144,8 +144,8 @@ The list of facets is given here with their conventional groupings used in the e
     - [chronotopes](https://github.com/vedph/cadmus-general/blob/master/docs/chronotopes.md):`pub` 🚩 publication date and/or place pair(s).
   - _content_
     - [fonts](https://github.com/vedph/cadmus-ndp-books/blob/master/docs/print-fonts-part.md) (BOK): fonts used in print.
-    - [layouts](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-layouts.md):`prn` 🚩 (COD): layouts.
-    - [watermarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-watermarks.md) (COD): watermarks.
+    - [layouts](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-layouts-part.md):`prn` 🚩 (COD): layouts.
+    - [watermarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-watermarks-part.md) (COD): watermarks.
     - [figurative plan](https://github.com/vedph/cadmus-ndp-books/blob/master/docs/figurative-plan-part.md) (BOK): figurative plan. 🔗 `person`
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md):`inc` 🚩 incipit transcription.
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md):`col` 🚩 colophon transcription.
@@ -159,20 +159,20 @@ The list of facets is given here with their conventional groupings used in the e
   - _identity_
     - [metadata](https://github.com/vedph/cadmus-general/blob/master/docs/metadata.md): generic metadata.
     - [links](https://github.com/vedph/cadmus-general/blob/master/docs/pin-links.md): generic links. 🔗 `print edition` (+group)
-    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks.md): shelfmarks code(s).
+    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks-part.md): shelfmarks code(s).
   - _history_
     - [historical events](https://github.com/vedph/cadmus-general/blob/master/docs/historical-events.md):`pri` 🚩 historical events for granular history. This requires a specific ontology.
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md):`hist` 🚩 free text about the print's history.
   - _material_
-    - [bindings](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-bindings.md) (COD): binding(s).
-    - [sheet labels](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-sheet-labels.md) (COD): labels.
+    - [bindings](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-bindings-part.md) (COD): binding(s).
+    - [sheet labels](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-sheet-labels-part.md) (COD): labels.
     - [measurements](https://github.com/vedph/cadmus-general/blob/master/docs/physical-measurements.md):`pri` 🚩 various measurements.
     - [preservation states](https://github.com/vedph/cadmus-general/blob/master/docs/physical-states.md): material preservation state(s).
   - _content_
-    - [layouts](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-layouts.md):`prn` 🚩 (COD): layouts.
+    - [layouts](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-layouts-part.md):`prn` 🚩 (COD): layouts.
     - [figurative plan implementation](https://github.com/vedph/cadmus-ndp-books/blob/master/docs/figurative-plan-impl-part.md) (BOK): implementation of figurative plan.
-    - [decorations](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-decorations.md) (COD) decorations. 🔗 `person`. Each decoration element typically links to artist, topic, subject and descriptors, all from a taxonomies store.
-    - [edits](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-edits.md) (COD): text edits after print.
+    - [decorations](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-decorations-part.md) (COD) decorations. 🔗 `person`. Each decoration element typically links to artist, topic, subject and descriptors, all from a taxonomies store.
+    - [edits](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-edits-part.md) (COD): text edits after print.
     - [text passages](https://github.com/vedph/cadmus-ndp/blob/master/docs/text-passages.md) (NDP): relevant text passages.
   - _editorial_
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md): editorial note.
@@ -183,13 +183,13 @@ The list of facets is given here with their conventional groupings used in the e
   - _identity_
     - [metadata](https://github.com/vedph/cadmus-general/blob/master/docs/metadata.md): generic metadata.
     - [links](https://github.com/vedph/cadmus-general/blob/master/docs/pin-links.md): generic links. 🔗 `person`
-    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks.md) (COD)
+    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks-part.md) (COD)
   - _history_
     - [chronotopes](https://github.com/vedph/cadmus-general/blob/master/docs/chronotopes.md)
     - [historical events](https://github.com/vedph/cadmus-general/blob/master/docs/historical-events.md):`drp` 🚩
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md):`hist` 🚩 (history)
   - _material_
-    - [bindings](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-bindings.md):`drp` 🚩 (COD)
+    - [bindings](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-bindings-part.md):`drp` 🚩 (COD)
     - [preservation states](https://github.com/vedph/cadmus-general/blob/master/docs/physical-states.md): material preservation state(s).
     - [decorated counts](https://github.com/vedph/cadmus-general/blob/master/docs/decorated-counts.md):`drp` 🚩
   - _content_
@@ -203,19 +203,19 @@ The list of facets is given here with their conventional groupings used in the e
   - _identity_
     - [metadata](https://github.com/vedph/cadmus-general/blob/master/docs/metadata.md): generic metadata.
     - [links](https://github.com/vedph/cadmus-general/blob/master/docs/pin-links.md) (also for authors) 🔗 `drawings project` (+group) 🔗 `person`
-    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks.md) (COD)
+    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks-part.md) (COD)
   - _history_
     - [chronotopes](https://github.com/vedph/cadmus-general/blob/master/docs/chronotopes.md)
     - [historical events](https://github.com/vedph/cadmus-general/blob/master/docs/historical-events.md):`dri` 🚩
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md):`hist` 🚩 (history)
   - _material_
     - [drawing tech](https://github.com/vedph/cadmus-ndp-drawings?tab=readme-ov-file#drawingtechpart) (DRW)
-    - [watermarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-watermarks.md) (COD)
+    - [watermarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-watermarks-part.md) (COD)
     - [preservation states](https://github.com/vedph/cadmus-general/blob/master/docs/physical-states.md): material preservation state(s).
   - _content_
     - [flags](https://github.com/vedph/cadmus-general/blob/master/docs/flags.md):`dri` 🚩 boolean drawing features.
-    - [edits](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-edits.md) (COD): edits after the drawing execution.
-    - [iconography instructions](https://github.com/vedph/cadmus-iconography/blob/master/docs/ico-instructions.md) (ICO): instructions to the artist.
+    - [edits](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-edits-part.md) (COD): edits after the drawing execution.
+    - [iconography instructions](https://github.com/vedph/cadmus-iconography/blob/master/docs/ico-instructions-part.md) (ICO): instructions to the artist.
   - _editorial_
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md): editorial note.
   - _references_:
@@ -240,7 +240,7 @@ The list of facets is given here with their conventional groupings used in the e
     - [metadata](https://github.com/vedph/cadmus-general/blob/master/docs/metadata.md): generic metadata.
     - [links](https://github.com/vedph/cadmus-general/blob/master/docs/pin-links.md) 🔗 `manuscript`
   - _content_
-    - [location](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-location-ranges.md) (COD): location(s) in manuscript.
+    - [location](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-location-ranges-part.md) (COD): location(s) in manuscript.
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md):`dsc` 🚩 (description)
   - _editorial_
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md): editorial note.

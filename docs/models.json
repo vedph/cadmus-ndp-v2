@@ -1,0 +1,123 @@
+{
+  "parts": {
+    "it.vedph.ndp.cod-fr-layout": {
+      "thesauriIds": [
+        "physical-size-units",
+        "physical-size-dim-tags",
+        "cod-fr-layout-prickings",
+        "decorated-count-ids",
+        "decorated-count-tags",
+        "cod-fr-layout-features"
+      ]
+    },
+    "it.vedph.ndp.cod-fr-quire-labels": {
+      "thesauriIds": [
+        "cod-fr-quire-label-positions",
+        "cod-fr-quire-label-types",
+        "external-id-scopes",
+        "external-id-tags",
+        "asserted-id-features",
+        "assertion-tags",
+        "doc-reference-types",
+        "doc-reference-tags"
+      ]
+    },
+    "it.vedph.ndp.cod-fr-rulings": {
+      "thesauriIds": [
+        "cod-fr-ruling-features",
+        "cod-fr-ruling-types",
+        "cod-fr-ruling-systems"
+      ]
+    },
+    "it.vedph.ndp.cod-fr-support": {
+      "thesauriIds": [
+        "cod-fr-support-materials",
+        "cod-fr-support-reuse-types",
+        "cod-fr-support-containers"
+      ]
+    },
+    "it.vedph.ndp.drawing-tech": {
+      "thesauriIds": [
+        "drawing-tech-materials",
+        "drawing-tech-features",
+        "drawing-tech-measure-names",
+        "drawing-tech-size-units",
+        "drawing-tech-dim-tags",
+        "drawing-tech-techniques",
+        "drawing-tech-colors"
+      ]
+    },
+    "it.vedph.ndp.notable-word-forms": {
+      "thesauriIds": [
+        "notable-word-forms-languages",
+        "notable-word-forms-tags",
+        "notable-word-forms-op-tags",
+        "doc-reference-types",
+        "doc-reference-tags",
+        "pin-link-scopes",
+        "pin-link-tags",
+        "asserted-id-features",
+        "pin-link-assertion-tags",
+        "pin-link-docref-types",
+        "pin-link-docref-tags"
+      ]
+    },
+    "it.vedph.ndp.print-fig-plan": {
+      "thesauriIds": [
+        "asserted-id-scopes",
+        "asserted-id-tags",
+        "assertion-tags",
+        "doc-reference-types",
+        "doc-reference-tags",
+        "fig-plan-techniques",
+        "fig-plan-features",
+        "fig-plan-types"
+      ]
+    },
+    "it.vedph.ndp.print-fig-plan-impl": {
+      "thesauriIds": [
+        "fig-plan-techniques",
+        "fig-plan-impl-features",
+        "fig-plan-types",
+        "fig-plan-impl-change-types",
+        "fig-plan-impl-item-features",
+        "fig-plan-impl-matrix-types",
+        "fig-plan-impl-matrix-states",
+        "fig-plan-impl-positions",
+        "physical-size-tags",
+        "physical-size-units",
+        "physical-size-dim-tags",
+        "fig-plan-item-label-types",
+        "fig-plan-item-label-languages",
+        "print-font-families",
+        "print-layout-sections",
+        "print-font-features",
+        "asserted-id-scopes",
+        "asserted-id-tags",
+        "assertion-tags",
+        "doc-reference-types",
+        "doc-reference-tags",
+        "asserted-id-features"
+      ]
+    },
+    "it.vedph.ndp.print-fonts": {
+      "thesauriIds": [
+        "print-font-families",
+        "print-layout-sections",
+        "print-font-features",
+        "external-id-scopes",
+        "external-id-tags",
+        "asserted-id-features",
+        "assertion-tags",
+        "doc-reference-types",
+        "doc-reference-tags"
+      ]
+    },
+    "it.vedph.ndp.text-passages": {
+      "thesauriIds": [
+        "text-passage-tags",
+        "text-passage-features"
+      ]
+    }
+  }
+}
